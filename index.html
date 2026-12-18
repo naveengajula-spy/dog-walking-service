@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Professional, reliable Dog Walking Service management and booking landing page." />
+  <title>Paws &amp; Stride | Dog Walking Service</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="Paws and Stride Home">Paws &amp; Stride</a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#schedule">Floor Schedule</a></li>
+          <li><a href="#book">Book Walk</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="hero" class="hero section">
+      <div class="container">
+        <h1>Reliable Dog Walking Operations</h1>
+        <p class="subtitle">
+          A fast, structured digital portal for floor staff and pet owners—built to replace manual logs and perform smoothly even on slow connections.
+        </p>
+        <div class="hero-actions">
+          <a href="#book" class="btn btn-primary" id="hero-book-btn">Schedule a Walk</a>
+          <a href="#schedule" class="btn btn-secondary">View Today's Walks</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section section-alt">
+      <div class="container">
+        <h2>Core Services</h2>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Solo Walk (30 min)</h3>
+            <p>One-on-one neighborhood walk tailored for dogs needing focused attention.</p>
+          </article>
+          <article class="card">
+            <h3>Group Walk (60 min)</h3>
+            <p>Structured, supervised socialization walks for friendly dogs in small packs.</p>
+          </article>
+          <article class="card">
+            <h3>Senior Check-In</h3>
+            <p>Gentle pace walk with water refill and wellness notes logged immediately.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="schedule" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Floor Staff Schedule</h2>
+          <div class="search-wrap">
+            <label for="search-input" class="sr-only">Search walks by dog or owner name</label>
+            <input
+              type="search"
+              id="search-input"
+              placeholder="Search by dog or owner..."
+              aria-label="Search scheduled walks by dog or owner name"
+            />
+          </div>
+        </div>
+
+        <div id="loading-indicator" class="loading-bar" role="status" aria-live="polite" hidden>
+          Loading schedule (Slow 3G mode simulation)...
+        </div>
+
+        <div id="schedule-list" class="grid-2" aria-live="polite"></div>
+
+        <div id="empty-state" class="empty-state" role="status" hidden>
+          <h3>No data found</h3>
+          <p>No walks matched your search. Try a different name or add a new booking below.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="book" class="section section-alt">
+      <div class="container">
+        <h2>Log or Book a New Walk</h2>
+        <p class="form-intro">All inputs are validated and sanitized before saving.</p>
+
+        <form id="booking-form" novalidate aria-label="Book a dog walk form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="dog-name">Dog Name <span aria-hidden="true">*</span></label>
+              <input type="text" id="dog-name" name="dogName" required aria-required="true" placeholder="e.g., Buddy" />
+              <span class="error-msg" id="dog-name-error" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="owner-name">Owner Name <span aria-hidden="true">*</span></label>
+              <input type="text" id="owner-name" name="ownerName" required aria-required="true" placeholder="e.g., Rahul Verma" />
+              <span class="error-msg" id="owner-name-error" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="owner-email">Owner Email <span aria-hidden="true">*</span></label>
+              <input type="email" id="owner-email" name="ownerEmail" required aria-required="true" placeholder="name@example.com" />
+              <span class="error-msg" id="owner-email-error" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="service-type">Service Type <span aria-hidden="true">*</span></label>
+              <select id="service-type" name="serviceType" required aria-required="true">
+                <option value="">Select a service</option>
+                <option value="Solo Walk (30 min)">Solo Walk (30 min)</option>
+                <option value="Group Walk (60 min)">Group Walk (60 min)</option>
+                <option value="Senior Check-In">Senior Check-In</option>
+              </select>
+              <span class="error-msg" id="service-type-error" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="submit-btn">Add Walk to Schedule</button>
+          </div>
+          <p id="form-status" class="status-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <p>&copy; 2026 Paws &amp; Stride Dog Walking Service. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
